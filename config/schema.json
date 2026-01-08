@@ -1,0 +1,189 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Church Fathers Bible Schema",
+  "description": "A Bible-like structured format for Church Fathers writings",
+  "type": "object",
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "default": "Patrologia: The Church Fathers Bible" },
+        "version": { "type": "string" },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "source": { "type": "string", "default": "New Advent Church Fathers Collection" },
+        "license": { "type": "string" },
+        "totalAuthors": { "type": "integer" },
+        "totalWorks": { "type": "integer" },
+        "totalSections": { "type": "integer" }
+      },
+      "required": ["title", "version", "generatedAt"]
+    },
+    "periods": {
+      "type": "array",
+      "description": "Equivalent to Testaments in the Bible",
+      "items": {
+        "$ref": "#/definitions/Period"
+      }
+    }
+  },
+  "required": ["metadata", "periods"],
+  "definitions": {
+    "Period": {
+      "type": "object",
+      "description": "Historical period (like Old/New Testament)",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "abbreviation": { "type": "string" },
+        "timeRange": { "type": "string" },
+        "description": { "type": "string" },
+        "order": { "type": "integer" },
+        "genres": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Genre" }
+        }
+      },
+      "required": ["id", "name", "order", "genres"]
+    },
+    "Genre": {
+      "type": "object",
+      "description": "Literary genre (like Law, History, Poetry in Bible)",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "order": { "type": "integer" },
+        "authors": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Author" }
+        }
+      },
+      "required": ["id", "name", "order", "authors"]
+    },
+    "Author": {
+      "type": "object",
+      "description": "Church Father (like a Book author in the Bible)",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "abbreviation": { "type": "string" },
+        "alternativeNames": { "type": "array", "items": { "type": "string" } },
+        "birthYear": { "type": "string" },
+        "deathYear": { "type": "string" },
+        "era": { "type": "string" },
+        "location": { "type": "string" },
+        "titles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "e.g., Saint, Doctor of the Church, Bishop"
+        },
+        "biography": { "type": "string" },
+        "order": { "type": "integer" },
+        "works": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Work" }
+        }
+      },
+      "required": ["id", "name", "order", "works"]
+    },
+    "Work": {
+      "type": "object",
+      "description": "A specific writing (like a Book in the Bible)",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "abbreviation": { "type": "string" },
+        "alternativeTitles": { "type": "array", "items": { "type": "string" } },
+        "originalLanguage": { "type": "string" },
+        "dateWritten": { "type": "string" },
+        "genre": { "type": "string" },
+        "audience": { "type": "string" },
+        "description": { "type": "string" },
+        "sourceReference": {
+          "type": "string",
+          "description": "ANF/NPNF volume reference"
+        },
+        "sourceFiles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Original HTML file names"
+        },
+        "order": { "type": "integer" },
+        "structure": {
+          "type": "string",
+          "enum": ["book-chapter-section", "chapter-section", "section-only", "letter-section"],
+          "description": "How this work is subdivided"
+        },
+        "books": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Book" },
+          "description": "For works with book divisions"
+        },
+        "chapters": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Chapter" },
+          "description": "For works without book divisions"
+        },
+        "sections": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Section" },
+          "description": "For simple works with only sections"
+        }
+      },
+      "required": ["id", "title", "order"]
+    },
+    "Book": {
+      "type": "object",
+      "description": "Major division within a work",
+      "properties": {
+        "number": { "type": "integer" },
+        "title": { "type": "string" },
+        "chapters": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Chapter" }
+        }
+      },
+      "required": ["number", "chapters"]
+    },
+    "Chapter": {
+      "type": "object",
+      "description": "Chapter or Homily within a book/work",
+      "properties": {
+        "number": { "type": "integer" },
+        "title": { "type": "string" },
+        "sections": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Section" }
+        }
+      },
+      "required": ["number", "sections"]
+    },
+    "Section": {
+      "type": "object",
+      "description": "Smallest unit (like a verse in the Bible)",
+      "properties": {
+        "number": { "type": "integer" },
+        "text": { "type": "string" },
+        "reference": {
+          "type": "string",
+          "description": "Full reference e.g., Augustine.Confessions.1.1.1"
+        },
+        "biblicalReferences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "reference": { "type": "string" },
+              "type": {
+                "type": "string",
+                "enum": ["quotation", "allusion", "citation"]
+              }
+            }
+          }
+        },
+        "notes": { "type": "string" }
+      },
+      "required": ["number", "text", "reference"]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+# Large data files
+chroma_db/
+extracted/
+data/
+output/
+exports/
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs and caches
+logs/
+*.log
+.pytest_cache/
+.benchmarks/
+
+# Chat and temp files
+chat_history.txt
+*.tmp
+
+# Environment
+.env
+.env.local

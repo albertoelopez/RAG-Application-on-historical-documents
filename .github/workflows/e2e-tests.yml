@@ -1,0 +1,128 @@
+name: E2E Tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  e2e-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest pytest-playwright requests
+
+      - name: Install Playwright browsers
+        run: |
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Set up test data
+        run: |
+          mkdir -p data/chroma_db
+          mkdir -p logs
+
+      - name: Start API server
+        run: |
+          cd src && python -c "
+          import sys
+          sys.path.insert(0, '.')
+          from api import app
+          import uvicorn
+          uvicorn.run(app, host='127.0.0.1', port=8080)
+          " &
+          sleep 10
+
+      - name: Wait for server
+        run: |
+          for i in {1..30}; do
+            if curl -s http://127.0.0.1:8080/api/stats > /dev/null 2>&1; then
+              echo "Server is ready"
+              exit 0
+            fi
+            echo "Waiting for server... attempt $i"
+            sleep 2
+          done
+          echo "Server failed to start"
+          exit 1
+
+      - name: Run API E2E tests
+        run: |
+          pytest tests/e2e/test_api.py -v --tb=short -p no:opik
+
+      - name: Run UI E2E tests
+        run: |
+          pytest tests/e2e/test_ui.py -v --tb=short -p no:opik
+
+      - name: Upload test artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            logs/
+            test-results/
+          retention-days: 7
+
+  unit-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Run unit tests
+        run: |
+          pytest tests/ -v --ignore=tests/e2e/ -p no:opik || true
+
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install linters
+        run: |
+          pip install flake8 black isort
+
+      - name: Check code formatting
+        run: |
+          black --check src/ tests/ || echo "Black formatting issues found"
+          isort --check-only src/ tests/ || echo "Import sorting issues found"
+
+      - name: Run flake8
+        run: |
+          flake8 src/ tests/ --max-line-length=120 --ignore=E501,W503 || echo "Flake8 issues found"

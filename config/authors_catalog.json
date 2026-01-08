@@ -1,0 +1,390 @@
+{
+  "authors": [
+    {
+      "id": "mathetes",
+      "name": "Mathetes",
+      "abbreviation": "Math",
+      "period": "ante-nicene",
+      "era": "Apostolic",
+      "dates": "c. 130 AD",
+      "genre": "apologetics",
+      "filePrefix": ["0101"],
+      "works": [
+        { "id": "epistle-to-diognetus", "title": "Epistle to Diognetus", "files": ["0101.htm"], "structure": "chapter-section" }
+      ]
+    },
+    {
+      "id": "polycarp",
+      "name": "Polycarp of Smyrna",
+      "abbreviation": "Poly",
+      "period": "ante-nicene",
+      "era": "Apostolic",
+      "dates": "c. 69-155 AD",
+      "titles": ["Saint", "Martyr", "Bishop"],
+      "genre": "epistles",
+      "filePrefix": ["0102", "0136"],
+      "works": [
+        { "id": "martyrdom", "title": "Martyrdom of Polycarp", "files": ["0102.htm"], "structure": "chapter-section" },
+        { "id": "epistle-to-philippians", "title": "Epistle to the Philippians", "files": ["0136.htm"], "structure": "chapter-section" }
+      ]
+    },
+    {
+      "id": "ignatius",
+      "name": "Ignatius of Antioch",
+      "abbreviation": "Ign",
+      "period": "ante-nicene",
+      "era": "Apostolic",
+      "dates": "c. 35-108 AD",
+      "titles": ["Saint", "Martyr", "Bishop"],
+      "genre": "epistles",
+      "filePrefix": ["0104", "0105", "0106", "0107", "0108", "0109", "0110"],
+      "works": [
+        { "id": "ephesians", "title": "Epistle to the Ephesians", "files": ["0104.htm"], "structure": "chapter-section" },
+        { "id": "magnesians", "title": "Epistle to the Magnesians", "files": ["0105.htm"], "structure": "chapter-section" },
+        { "id": "trallians", "title": "Epistle to the Trallians", "files": ["0106.htm"], "structure": "chapter-section" },
+        { "id": "romans", "title": "Epistle to the Romans", "files": ["0107.htm"], "structure": "chapter-section" },
+        { "id": "philadelphians", "title": "Epistle to the Philadelphians", "files": ["0108.htm"], "structure": "chapter-section" },
+        { "id": "smyrnaeans", "title": "Epistle to the Smyrnaeans", "files": ["0109.htm"], "structure": "chapter-section" },
+        { "id": "polycarp", "title": "Epistle to Polycarp", "files": ["0110.htm"], "structure": "chapter-section" }
+      ]
+    },
+    {
+      "id": "irenaeus",
+      "name": "Irenaeus of Lyons",
+      "abbreviation": "Iren",
+      "period": "ante-nicene",
+      "era": "Ante-Nicene",
+      "dates": "c. 130-202 AD",
+      "titles": ["Saint", "Bishop"],
+      "genre": "treatises",
+      "filePrefix": ["0103"],
+      "works": [
+        { "id": "against-heresies", "title": "Against Heresies", "files": ["0103*.htm"], "structure": "book-chapter-section", "books": 5 }
+      ]
+    },
+    {
+      "id": "clement-of-rome",
+      "name": "Clement of Rome",
+      "abbreviation": "1Clem",
+      "period": "ante-nicene",
+      "era": "Apostolic",
+      "dates": "c. 35-99 AD",
+      "titles": ["Saint", "Pope"],
+      "genre": "epistles",
+      "filePrefix": ["1010", "1011"],
+      "works": [
+        { "id": "first-epistle", "title": "First Epistle to the Corinthians", "files": ["1010.htm"], "structure": "chapter-section" },
+        { "id": "second-epistle", "title": "Second Epistle to the Corinthians", "files": ["1011.htm"], "structure": "chapter-section" }
+      ]
+    },
+    {
+      "id": "justin-martyr",
+      "name": "Justin Martyr",
+      "abbreviation": "Just",
+      "period": "ante-nicene",
+      "era": "Ante-Nicene",
+      "dates": "c. 100-165 AD",
+      "titles": ["Saint", "Martyr", "Philosopher"],
+      "genre": "apologetics",
+      "filePrefix": ["0126", "0127", "0128", "0129", "0130", "0131", "0132", "0133", "0134", "0135"],
+      "works": [
+        { "id": "first-apology", "title": "First Apology", "files": ["0126.htm"], "structure": "chapter-section" },
+        { "id": "second-apology", "title": "Second Apology", "files": ["0127.htm"], "structure": "chapter-section" },
+        { "id": "dialogue-with-trypho", "title": "Dialogue with Trypho", "files": ["0128.htm"], "structure": "chapter-section" }
+      ]
+    },
+    {
+      "id": "tertullian",
+      "name": "Tertullian",
+      "abbreviation": "Tert",
+      "period": "ante-nicene",
+      "era": "Ante-Nicene",
+      "dates": "c. 155-220 AD",
+      "titles": ["Church Father"],
+      "genre": "treatises",
+      "filePrefix": ["0301", "0302", "0303", "0304", "0305", "0306", "0307", "0308", "0309", "0310", "0311", "0312", "0313", "0314", "0315", "0316", "0317", "0318", "0319", "0320", "0321", "0322", "0323", "0324", "0325"],
+      "works": [
+        { "id": "apology", "title": "The Apology", "files": ["0301.htm"], "structure": "chapter-section" },
+        { "id": "against-marcion", "title": "Against Marcion", "files": ["0312.htm"], "structure": "book-chapter-section", "books": 5 },
+        { "id": "prescription-against-heretics", "title": "Prescription Against Heretics", "files": ["0311.htm"], "structure": "chapter-section" },
+        { "id": "on-baptism", "title": "On Baptism", "files": ["0319.htm"], "structure": "chapter-section" },
+        { "id": "on-prayer", "title": "On Prayer", "files": ["0322.htm"], "structure": "chapter-section" }
+      ]
+    },
+    {
+      "id": "origen",
+      "name": "Origen of Alexandria",
+      "abbreviation": "Orig",
+      "period": "ante-nicene",
+      "era": "Ante-Nicene",
+      "dates": "c. 184-253 AD",
+      "titles": ["Church Father", "Theologian"],
+      "genre": "treatises",
+      "filePrefix": ["0415", "0416"],
+      "works": [
+        { "id": "de-principiis", "title": "De Principiis (On First Principles)", "files": ["0415*.htm"], "structure": "book-chapter-section", "books": 4 },
+        { "id": "against-celsus", "title": "Against Celsus", "files": ["0416*.htm"], "structure": "book-chapter-section", "books": 8 }
+      ]
+    },
+    {
+      "id": "cyprian",
+      "name": "Cyprian of Carthage",
+      "abbreviation": "Cypr",
+      "period": "ante-nicene",
+      "era": "Ante-Nicene",
+      "dates": "c. 210-258 AD",
+      "titles": ["Saint", "Martyr", "Bishop"],
+      "genre": "epistles",
+      "filePrefix": ["0505", "0506", "0507"],
+      "works": [
+        { "id": "epistles", "title": "Epistles", "files": ["0506*.htm"], "structure": "letter-section" },
+        { "id": "treatises", "title": "Treatises", "files": ["0507*.htm"], "structure": "chapter-section" }
+      ]
+    },
+    {
+      "id": "athanasius",
+      "name": "Athanasius of Alexandria",
+      "abbreviation": "Athan",
+      "period": "nicene",
+      "era": "Nicene",
+      "dates": "c. 296-373 AD",
+      "titles": ["Saint", "Doctor of the Church", "Patriarch"],
+      "genre": "treatises",
+      "filePrefix": ["2801", "2802", "2803", "2804", "2805", "2806", "2807", "2808", "2809", "2810"],
+      "works": [
+        { "id": "against-the-heathen", "title": "Against the Heathen", "files": ["2801.htm"], "structure": "chapter-section" },
+        { "id": "on-the-incarnation", "title": "On the Incarnation", "files": ["2802.htm"], "structure": "chapter-section" },
+        { "id": "against-the-arians", "title": "Four Discourses Against the Arians", "files": ["2803*.htm"], "structure": "book-chapter-section" }
+      ]
+    },
+    {
+      "id": "basil",
+      "name": "Basil the Great",
+      "abbreviation": "Bas",
+      "period": "nicene",
+      "era": "Nicene",
+      "dates": "c. 329-379 AD",
+      "titles": ["Saint", "Doctor of the Church", "Bishop"],
+      "genre": "epistles",
+      "filePrefix": ["3201", "3202"],
+      "works": [
+        { "id": "on-the-holy-spirit", "title": "On the Holy Spirit", "files": ["3201.htm"], "structure": "chapter-section" },
+        { "id": "letters", "title": "Letters", "files": ["3202*.htm"], "structure": "letter-section" }
+      ]
+    },
+    {
+      "id": "gregory-nazianzen",
+      "name": "Gregory of Nazianzus",
+      "abbreviation": "GregNaz",
+      "period": "nicene",
+      "era": "Nicene",
+      "dates": "c. 329-390 AD",
+      "titles": ["Saint", "Doctor of the Church", "Archbishop"],
+      "genre": "homilies",
+      "filePrefix": ["3102", "3103"],
+      "works": [
+        { "id": "orations", "title": "Orations", "files": ["3102*.htm"], "structure": "chapter-section" },
+        { "id": "letters", "title": "Letters", "files": ["3103*.htm"], "structure": "letter-section" }
+      ]
+    },
+    {
+      "id": "gregory-of-nyssa",
+      "name": "Gregory of Nyssa",
+      "abbreviation": "GregNys",
+      "period": "nicene",
+      "era": "Nicene",
+      "dates": "c. 335-395 AD",
+      "titles": ["Saint", "Bishop"],
+      "genre": "treatises",
+      "filePrefix": ["2901", "2902", "2903", "2904", "2905", "2906", "2907", "2908", "2909", "2910"],
+      "works": [
+        { "id": "against-eunomius", "title": "Against Eunomius", "files": ["2901*.htm"], "structure": "book-chapter-section" },
+        { "id": "on-the-holy-spirit", "title": "On the Holy Spirit", "files": ["2902.htm"], "structure": "chapter-section" },
+        { "id": "great-catechism", "title": "The Great Catechism", "files": ["2906.htm"], "structure": "chapter-section" },
+        { "id": "on-virginity", "title": "On Virginity", "files": ["2907.htm"], "structure": "chapter-section" }
+      ]
+    },
+    {
+      "id": "john-chrysostom",
+      "name": "John Chrysostom",
+      "abbreviation": "Chrys",
+      "period": "nicene",
+      "era": "Nicene",
+      "dates": "c. 347-407 AD",
+      "titles": ["Saint", "Doctor of the Church", "Archbishop"],
+      "genre": "homilies",
+      "filePrefix": ["1901", "1902", "1903", "2001", "2101", "2102", "2201", "2202", "2301", "2302", "2303", "2304", "2305", "2306", "2307", "2308", "2309", "2310", "2401", "2402"],
+      "works": [
+        { "id": "homilies-on-matthew", "title": "Homilies on Matthew", "files": ["2001*.htm"], "structure": "chapter-section", "chapters": 90 },
+        { "id": "homilies-on-john", "title": "Homilies on John", "files": ["2401*.htm"], "structure": "chapter-section", "chapters": 88 },
+        { "id": "homilies-on-acts", "title": "Homilies on Acts", "files": ["2101*.htm"], "structure": "chapter-section", "chapters": 55 },
+        { "id": "homilies-on-romans", "title": "Homilies on Romans", "files": ["2102*.htm"], "structure": "chapter-section", "chapters": 32 },
+        { "id": "homilies-on-1-corinthians", "title": "Homilies on First Corinthians", "files": ["2201*.htm"], "structure": "chapter-section", "chapters": 44 },
+        { "id": "homilies-on-2-corinthians", "title": "Homilies on Second Corinthians", "files": ["2202*.htm"], "structure": "chapter-section", "chapters": 30 },
+        { "id": "homilies-on-hebrews", "title": "Homilies on Hebrews", "files": ["2402*.htm"], "structure": "chapter-section", "chapters": 34 },
+        { "id": "on-the-priesthood", "title": "On the Priesthood", "files": ["1901.htm"], "structure": "book-chapter-section", "books": 6 }
+      ]
+    },
+    {
+      "id": "augustine",
+      "name": "Augustine of Hippo",
+      "abbreviation": "Aug",
+      "period": "nicene",
+      "era": "Nicene",
+      "dates": "354-430 AD",
+      "titles": ["Saint", "Doctor of the Church", "Bishop"],
+      "genre": "treatises",
+      "filePrefix": ["1101", "1102", "1201", "1202", "1301", "1302", "1303", "1304", "1305", "1306", "1307", "1308", "1309", "1310", "1311", "1312", "1313", "1314", "1315", "1316", "1401", "1402", "1403", "1404", "1405", "1406", "1407", "1408", "1409", "1501", "1502", "1503", "1504", "1505", "1506", "1507", "1508", "1509", "1510", "1511", "1512", "1513", "1601", "1602", "1603", "1701", "1702", "1703", "1801"],
+      "works": [
+        { "id": "confessions", "title": "Confessions", "files": ["1101*.htm"], "structure": "book-chapter-section", "books": 13 },
+        { "id": "city-of-god", "title": "City of God", "files": ["1201*.htm"], "structure": "book-chapter-section", "books": 22 },
+        { "id": "on-the-trinity", "title": "On the Holy Trinity", "files": ["1301*.htm"], "structure": "book-chapter-section", "books": 15 },
+        { "id": "enchiridion", "title": "Enchiridion", "files": ["1302.htm"], "structure": "chapter-section" },
+        { "id": "on-christian-doctrine", "title": "On Christian Doctrine", "files": ["1202*.htm"], "structure": "book-chapter-section", "books": 4 },
+        { "id": "letters", "title": "Letters", "files": ["1102*.htm"], "structure": "letter-section" },
+        { "id": "tractates-on-john", "title": "Tractates on the Gospel of John", "files": ["1701*.htm"], "structure": "chapter-section", "chapters": 124 },
+        { "id": "expositions-on-psalms", "title": "Expositions on the Psalms", "files": ["1801*.htm"], "structure": "chapter-section" }
+      ]
+    },
+    {
+      "id": "jerome",
+      "name": "Jerome",
+      "abbreviation": "Jer",
+      "period": "nicene",
+      "era": "Nicene",
+      "dates": "c. 342-420 AD",
+      "titles": ["Saint", "Doctor of the Church"],
+      "genre": "epistles",
+      "filePrefix": ["3001", "3002", "3003", "3004", "3005", "3006", "3007", "3008", "3009", "3010", "3011"],
+      "works": [
+        { "id": "letters", "title": "Letters", "files": ["3001*.htm"], "structure": "letter-section" },
+        { "id": "lives-of-illustrious-men", "title": "Lives of Illustrious Men", "files": ["3003.htm"], "structure": "chapter-section" },
+        { "id": "against-jovinianus", "title": "Against Jovinianus", "files": ["3009.htm"], "structure": "book-chapter-section", "books": 2 }
+      ]
+    },
+    {
+      "id": "cyril-of-jerusalem",
+      "name": "Cyril of Jerusalem",
+      "abbreviation": "CyrJer",
+      "period": "nicene",
+      "era": "Nicene",
+      "dates": "c. 313-386 AD",
+      "titles": ["Saint", "Doctor of the Church", "Bishop"],
+      "genre": "catechetical",
+      "filePrefix": ["3101"],
+      "works": [
+        { "id": "catechetical-lectures", "title": "Catechetical Lectures", "files": ["3101*.htm"], "structure": "chapter-section", "chapters": 23 }
+      ]
+    },
+    {
+      "id": "ambrose",
+      "name": "Ambrose of Milan",
+      "abbreviation": "Ambr",
+      "period": "nicene",
+      "era": "Nicene",
+      "dates": "c. 340-397 AD",
+      "titles": ["Saint", "Doctor of the Church", "Bishop"],
+      "genre": "treatises",
+      "filePrefix": ["3401", "3402", "3403", "3404", "3405", "3406", "3407", "3408", "3409", "3410", "3411"],
+      "works": [
+        { "id": "duties-of-clergy", "title": "Duties of the Clergy", "files": ["3401.htm"], "structure": "book-chapter-section", "books": 3 },
+        { "id": "on-the-holy-spirit", "title": "On the Holy Spirit", "files": ["3402.htm"], "structure": "book-chapter-section", "books": 3 },
+        { "id": "on-the-mysteries", "title": "On the Mysteries", "files": ["3405.htm"], "structure": "chapter-section" },
+        { "id": "on-repentance", "title": "On Repentance", "files": ["3406.htm"], "structure": "book-chapter-section", "books": 2 }
+      ]
+    },
+    {
+      "id": "eusebius",
+      "name": "Eusebius of Caesarea",
+      "abbreviation": "Euseb",
+      "period": "nicene",
+      "era": "Nicene",
+      "dates": "c. 260-339 AD",
+      "titles": ["Bishop", "Church Historian"],
+      "genre": "histories",
+      "filePrefix": ["2501", "2502", "2503", "2504", "2505"],
+      "works": [
+        { "id": "church-history", "title": "Church History", "files": ["2501*.htm"], "structure": "book-chapter-section", "books": 10 },
+        { "id": "life-of-constantine", "title": "Life of Constantine", "files": ["2502*.htm"], "structure": "book-chapter-section", "books": 4 }
+      ]
+    },
+    {
+      "id": "leo-the-great",
+      "name": "Leo the Great",
+      "abbreviation": "Leo",
+      "period": "post-nicene",
+      "era": "Post-Nicene",
+      "dates": "c. 400-461 AD",
+      "titles": ["Saint", "Doctor of the Church", "Pope"],
+      "genre": "homilies",
+      "filePrefix": ["3603", "3604"],
+      "works": [
+        { "id": "sermons", "title": "Sermons", "files": ["3603*.htm"], "structure": "chapter-section" },
+        { "id": "letters", "title": "Letters", "files": ["3604*.htm"], "structure": "letter-section" }
+      ]
+    },
+    {
+      "id": "gregory-the-great",
+      "name": "Gregory the Great",
+      "abbreviation": "GregGr",
+      "period": "post-nicene",
+      "era": "Post-Nicene",
+      "dates": "c. 540-604 AD",
+      "titles": ["Saint", "Doctor of the Church", "Pope"],
+      "genre": "treatises",
+      "filePrefix": ["3601", "3602"],
+      "works": [
+        { "id": "pastoral-rule", "title": "Pastoral Rule", "files": ["3601*.htm"], "structure": "book-chapter-section", "books": 4 },
+        { "id": "letters", "title": "Register of Letters", "files": ["3602*.htm"], "structure": "book-letter-section", "books": 14 }
+      ]
+    },
+    {
+      "id": "john-of-damascus",
+      "name": "John of Damascus",
+      "abbreviation": "JohnDam",
+      "period": "post-nicene",
+      "era": "Post-Nicene",
+      "dates": "c. 676-749 AD",
+      "titles": ["Saint", "Doctor of the Church"],
+      "genre": "treatises",
+      "filePrefix": ["3304"],
+      "works": [
+        { "id": "exposition-of-faith", "title": "Exposition of the Orthodox Faith", "files": ["3304*.htm"], "structure": "book-chapter-section", "books": 4 }
+      ]
+    }
+  ],
+  "periods": [
+    {
+      "id": "ante-nicene",
+      "name": "Ante-Nicene Fathers",
+      "abbreviation": "ANF",
+      "timeRange": "c. 50-325 AD",
+      "description": "Church Fathers before the Council of Nicaea",
+      "order": 1
+    },
+    {
+      "id": "nicene",
+      "name": "Nicene Fathers",
+      "abbreviation": "NF",
+      "timeRange": "c. 325-451 AD",
+      "description": "Church Fathers from the Council of Nicaea to the Council of Chalcedon",
+      "order": 2
+    },
+    {
+      "id": "post-nicene",
+      "name": "Post-Nicene Fathers",
+      "abbreviation": "PNF",
+      "timeRange": "c. 451-787 AD",
+      "description": "Church Fathers after the Council of Chalcedon",
+      "order": 3
+    }
+  ],
+  "genres": [
+    { "id": "apologetics", "name": "Apologetics", "description": "Defenses of the Christian faith", "order": 1 },
+    { "id": "treatises", "name": "Treatises", "description": "Theological and doctrinal works", "order": 2 },
+    { "id": "homilies", "name": "Homilies", "description": "Sermons and biblical expositions", "order": 3 },
+    { "id": "epistles", "name": "Epistles", "description": "Letters and correspondence", "order": 4 },
+    { "id": "histories", "name": "Histories", "description": "Church histories and chronicles", "order": 5 },
+    { "id": "catechetical", "name": "Catechetical", "description": "Instructional works for new believers", "order": 6 }
+  ]
+}

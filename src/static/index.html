@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patrologia RAG - Church Fathers Search</title>
+    <style>
+        :root {
+            --primary: #8B4513;
+            --secondary: #D2691E;
+            --bg: #FDF5E6;
+            --card-bg: #FFFAF0;
+            --text: #333;
+            --border: #DEB887;
+            --accent: #CD853F;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            opacity: 0.9;
+        }
+
+        .search-box {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .search-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid var(--border);
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn {
+            padding: 15px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-family: inherit;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+        }
+
+        .btn-secondary {
+            background: var(--accent);
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .filter-group label {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .filter-group select {
+            padding: 8px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        .options {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1em;
+            color: var(--text);
+            border-radius: 5px 5px 0 0;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            background: var(--card-bg);
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .results {
+            margin-top: 20px;
+        }
+
+        .result-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .result-title {
+            font-size: 1.3em;
+            color: var(--primary);
+        }
+
+        .result-score {
+            background: var(--primary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+        }
+
+        .result-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 0.9em;
+            flex-wrap: wrap;
+        }
+
+        .result-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .result-preview {
+            background: #f5f0e6;
+            padding: 15px;
+            border-left: 4px solid var(--primary);
+            border-radius: 0 5px 5px 0;
+            font-style: italic;
+        }
+
+        .result-tags {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: var(--border);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+        }
+
+        .tag.council {
+            background: #4169E1;
+            color: white;
+        }
+
+        .tag.controversy {
+            background: #DC143C;
+            color: white;
+        }
+
+        .result-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .result-links a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .result-links a:hover {
+            text-decoration: underline;
+        }
+
+        .timeline-view {
+            display: none;
+        }
+
+        .timeline-view.active {
+            display: block;
+        }
+
+        .century-group {
+            margin-bottom: 30px;
+        }
+
+        .century-header {
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: #666;
+        }
+
+        .heatmap-container {
+            overflow-x: auto;
+        }
+
+        .heatmap-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+
+        .heatmap-table th,
+        .heatmap-table td {
+            padding: 8px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .heatmap-table th {
+            background: var(--primary);
+            color: white;
+        }
+
+        .heatmap-cell {
+            transition: all 0.3s;
+        }
+
+        .saved-searches {
+            margin-top: 20px;
+        }
+
+        .saved-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .saved-item-info {
+            flex: 1;
+        }
+
+        .saved-item-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--primary);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .error {
+            background: #FFE4E1;
+            color: #8B0000;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .cross-ref-author {
+            border-left: 4px solid var(--accent);
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+
+        .cross-ref-author h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            border-top: 1px solid var(--border);
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .search-input-group {
+                flex-direction: column;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Patrologia RAG</h1>
+            <p>Search the writings of the Church Fathers</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="search-box">
+            <div class="search-input-group">
+                <input type="text" id="searchInput" class="search-input"
+                       placeholder="Search the Church Fathers (e.g., 'What did Augustine say about grace?')">
+                <button class="btn" onclick="performSearch()">Search</button>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Period</label>
+                    <select id="periodFilter">
+                        <option value="">All Periods</option>
+                        <option value="ante-nicene">Ante-Nicene</option>
+                        <option value="nicene">Nicene</option>
+                        <option value="post-nicene">Post-Nicene</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Topic</label>
+                    <select id="topicFilter">
+                        <option value="">All Topics</option>
+                        <option value="christology">Christology</option>
+                        <option value="soteriology">Soteriology</option>
+                        <option value="ecclesiology">Ecclesiology</option>
+                        <option value="eschatology">Eschatology</option>
+                        <option value="pneumatology">Pneumatology</option>
+                        <option value="theology_proper">Theology Proper</option>
+                        <option value="ethics">Ethics</option>
+                        <option value="apologetics">Apologetics</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Results</label>
+                    <select id="resultCount">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="20">20</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="checkbox" id="includeTimeline"> Include Timeline
+                </label>
+                <label>
+                    <input type="checkbox" id="includeCrossRefs"> Include Cross-References
+                </label>
+                <button class="btn btn-secondary" onclick="saveSearch()">Save Search</button>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('search')">Search</button>
+            <button class="tab" onclick="showTab('timeline')">Timeline</button>
+            <button class="tab" onclick="showTab('crossrefs')">Cross-References</button>
+            <button class="tab" onclick="showTab('stats')">Statistics</button>
+            <button class="tab" onclick="showTab('heatmap')">Topic Heatmap</button>
+            <button class="tab" onclick="showTab('coverage')">Coverage</button>
+            <button class="tab" onclick="showTab('saved')">Saved Searches</button>
+        </div>
+
+        <div id="searchTab" class="tab-content">
+            <div id="searchResults" class="results"></div>
+        </div>
+
+        <div id="timelineTab" class="tab-content" style="display:none;">
+            <div id="timelineResults" class="results"></div>
+        </div>
+
+        <div id="crossrefsTab" class="tab-content" style="display:none;">
+            <div id="crossRefResults" class="results"></div>
+        </div>
+
+        <div id="statsTab" class="tab-content" style="display:none;">
+            <div id="statsResults" class="stats-grid"></div>
+        </div>
+
+        <div id="heatmapTab" class="tab-content" style="display:none;">
+            <div id="heatmapResults" class="heatmap-container"></div>
+        </div>
+
+        <div id="coverageTab" class="tab-content" style="display:none;">
+            <div id="coverageResults" class="results"></div>
+        </div>
+
+        <div id="savedTab" class="tab-content" style="display:none;">
+            <div id="savedSearches" class="saved-searches"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Patrologia RAG - Powered by Sentence Transformers & ChromaDB</p>
+        <p>Searching 65,000+ sections from 69 authors and 420 works</p>
+    </footer>
+
+    <script>
+        const API_BASE = '/api';
+        let currentResults = null;
+
+        async function performSearch() {
+            const query = document.getElementById('searchInput').value;
+            if (!query.trim()) return;
+
+            const period = document.getElementById('periodFilter').value;
+            const topic = document.getElementById('topicFilter').value;
+            const nResults = document.getElementById('resultCount').value;
+            const includeTimeline = document.getElementById('includeTimeline').checked;
+            const includeCrossRefs = document.getElementById('includeCrossRefs').checked;
+
+            showLoading('searchResults');
+
+            try {
+                const response = await fetch(`${API_BASE}/search`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        query,
+                        n_results: parseInt(nResults),
+                        filter_period: period || null,
+                        filter_topic: topic || null,
+                        include_timeline: includeTimeline,
+                        include_cross_refs: includeCrossRefs
+                    })
+                });
+
+                const data = await response.json();
+                currentResults = data;
+                displayResults(data);
+
+                if (includeTimeline && data.timeline) {
+                    displayTimeline(data.timeline);
+                }
+
+                if (includeCrossRefs && data.cross_references) {
+                    displayCrossRefs(data.cross_references);
+                }
+            } catch (error) {
+                showError('searchResults', error.message);
+            }
+        }
+
+        function displayResults(data) {
+            const container = document.getElementById('searchResults');
+
+            if (!data.semantic_results || data.semantic_results.length === 0) {
+                container.innerHTML = '<p>No results found.</p>';
+                return;
+            }
+
+            let html = '';
+
+            if (data.interpretation && Object.keys(data.interpretation).length > 0) {
+                html += '<div class="result-card"><h3>Query Interpretation</h3><ul>';
+                for (const [key, value] of Object.entries(data.interpretation)) {
+                    html += `<li><strong>${key}:</strong> ${value}</li>`;
+                }
+                html += '</ul></div>';
+            }
+
+            for (const result of data.semantic_results) {
+                const meta = result.metadata || {};
+                html += `
+                    <div class="result-card">
+                        <div class="result-header">
+                            <div class="result-title">${meta.author || 'Unknown'} - ${meta.work || 'Unknown'}</div>
+                            <div class="result-score">${(result.score * 100).toFixed(1)}%</div>
+                        </div>
+                        <div class="result-meta">
+                            <span>📅 ${meta.period || 'Unknown'}</span>
+                            <span>📖 ${meta.reference || 'N/A'}</span>
+                            <span>📚 ${meta.genre || 'Unknown'}</span>
+                        </div>
+                        <div class="result-preview">${meta.text_preview || result.text?.substring(0, 300) || ''}...</div>
+                        <div class="result-tags">
+                            ${(meta.topics || 'general').split(',').map(t => `<span class="tag">${t.trim()}</span>`).join('')}
+                            ${(result.councils || []).map(c => `<span class="tag council">${c.name}</span>`).join('')}
+                            ${(result.controversies || []).map(c => `<span class="tag controversy">${c.name}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function displayTimeline(timeline) {
+            const container = document.getElementById('timelineResults');
+
+            if (!timeline.by_century) {
+                container.innerHTML = '<p>No timeline data available.</p>';
+                return;
+            }
+
+            let html = `<h3>Chronological Development: ${timeline.topic}</h3>`;
+
+            const centuries = Object.keys(timeline.by_century).sort();
+            for (const century of centuries) {
+                const results = timeline.by_century[century];
+                html += `
+                    <div class="century-group">
+                        <div class="century-header">${century} (${results.length} passages)</div>
+                `;
+
+                for (const result of results.slice(0, 3)) {
+                    const meta = result.metadata || {};
+                    html += `
+                        <div class="result-card">
+                            <div class="result-title">${meta.author || 'Unknown'}</div>
+                            <div class="result-meta">
+                                <span>${meta.work || 'Unknown'}</span>
+                            </div>
+                            <div class="result-preview">${meta.text_preview?.substring(0, 200) || ''}...</div>
+                        </div>
+                    `;
+                }
+                html += '</div>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        function displayCrossRefs(crossRefs) {
+            const container = document.getElementById('crossRefResults');
+
+            if (!crossRefs.by_author) {
+                container.innerHTML = '<p>No cross-references found.</p>';
+                return;
+            }
+
+            let html = `<h3>Cross-References: ${crossRefs.query}</h3>`;
+            html += `<p>Found in ${crossRefs.authors_found} different authors</p>`;
+
+            if (crossRefs.common_themes && crossRefs.common_themes.length > 0) {
+                html += `<p><strong>Common Themes:</strong> ${crossRefs.common_themes.join(', ')}</p>`;
+            }
+
+            for (const [author, results] of Object.entries(crossRefs.by_author)) {
+                html += `
+                    <div class="cross-ref-author">
+                        <h4>${author} (${results.length} passages)</h4>
+                `;
+
+                for (const result of results) {
+                    const meta = result.metadata || {};
+                    html += `
+                        <div class="result-card">
+                            <div class="result-meta">
+                                <span>${meta.work || 'Unknown'}</span>
+                                <span>Score: ${(result.score * 100).toFixed(1)}%</span>
+                            </div>
+                            <div class="result-preview">${meta.text_preview?.substring(0, 200) || ''}...</div>
+                        </div>
+                    `;
+                }
+                html += '</div>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        async function loadStats() {
+            showLoading('statsResults');
+
+            try {
+                const response = await fetch(`${API_BASE}/stats`);
+                const data = await response.json();
+
+                let html = `
+                    <div class="stat-card">
+                        <div class="stat-number">${data.vector_store_count?.toLocaleString() || 0}</div>
+                        <div class="stat-label">Total Sections</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${data.bible_references?.toLocaleString() || 0}</div>
+                        <div class="stat-label">Bible References</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${data.topics || 0}</div>
+                        <div class="stat-label">Topic Categories</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${data.cache_size || 0}</div>
+                        <div class="stat-label">Cached Queries</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${data.saved_searches || 0}</div>
+                        <div class="stat-label">Saved Searches</div>
+                    </div>
+                `;
+
+                if (data.topic_distribution) {
+                    html += '<div class="stat-card" style="grid-column: span 2;"><h3>Topic Distribution</h3><ul>';
+                    for (const [topic, count] of Object.entries(data.topic_distribution)) {
+                        html += `<li>${topic}: ${count.toLocaleString()}</li>`;
+                    }
+                    html += '</ul></div>';
+                }
+
+                document.getElementById('statsResults').innerHTML = html;
+            } catch (error) {
+                showError('statsResults', error.message);
+            }
+        }
+
+        async function loadHeatmap() {
+            showLoading('heatmapResults');
+
+            try {
+                const response = await fetch(`${API_BASE}/heatmap`);
+                const data = await response.json();
+
+                const topics = data.topics || [];
+                const authors = Object.keys(data.by_author || {}).slice(0, 20);
+
+                let html = '<table class="heatmap-table"><thead><tr><th>Author</th>';
+                for (const topic of topics) {
+                    html += `<th>${topic}</th>`;
+                }
+                html += '</tr></thead><tbody>';
+
+                for (const author of authors) {
+                    const authorData = data.by_author[author] || {};
+                    html += `<tr><td>${author}</td>`;
+                    for (const topic of topics) {
+                        const count = authorData[topic] || 0;
+                        const intensity = Math.min(count / 100, 1);
+                        const color = `rgba(139, 69, 19, ${intensity})`;
+                        html += `<td class="heatmap-cell" style="background: ${color}; color: ${intensity > 0.5 ? 'white' : 'black'}">${count}</td>`;
+                    }
+                    html += '</tr>';
+                }
+
+                html += '</tbody></table>';
+                document.getElementById('heatmapResults').innerHTML = html;
+            } catch (error) {
+                showError('heatmapResults', error.message);
+            }
+        }
+
+        async function loadCoverage() {
+            showLoading('coverageResults');
+
+            try {
+                const response = await fetch(`${API_BASE}/coverage`);
+                const data = await response.json();
+
+                let html = '<h3>Bible Book Coverage</h3>';
+
+                if (data.bible) {
+                    html += `<p>Total References: ${data.bible.total_references?.toLocaleString() || 0}</p>`;
+                    html += `<p>Unique Verses: ${data.bible.unique_verses?.toLocaleString() || 0}</p>`;
+
+                    html += '<h4>Most Cited (Old Testament)</h4><ul>';
+                    for (const [book, count] of (data.bible.old_testament?.most_cited || []).slice(0, 10)) {
+                        html += `<li>${book}: ${count}</li>`;
+                    }
+                    html += '</ul>';
+
+                    html += '<h4>Most Cited (New Testament)</h4><ul>';
+                    for (const [book, count] of (data.bible.new_testament?.most_cited || []).slice(0, 10)) {
+                        html += `<li>${book}: ${count}</li>`;
+                    }
+                    html += '</ul>';
+                }
+
+                if (data.authors) {
+                    html += '<h3>Author Coverage</h3>';
+                    html += `<p>Total Sections Sampled: ${data.authors.total_sections?.toLocaleString() || 0}</p>`;
+                    html += '<ul>';
+                    for (const [author, info] of Object.entries(data.authors.authors || {}).slice(0, 15)) {
+                        html += `<li><strong>${author}</strong>: ${info.sections} sections, ${info.works} works</li>`;
+                    }
+                    html += '</ul>';
+                }
+
+                document.getElementById('coverageResults').innerHTML = html;
+            } catch (error) {
+                showError('coverageResults', error.message);
+            }
+        }
+
+        async function loadSavedSearches() {
+            showLoading('savedSearches');
+
+            try {
+                const response = await fetch(`${API_BASE}/saved`);
+                const data = await response.json();
+
+                if (!data.searches || data.searches.length === 0) {
+                    document.getElementById('savedSearches').innerHTML = '<p>No saved searches yet.</p>';
+                    return;
+                }
+
+                let html = '';
+                for (const search of data.searches) {
+                    html += `
+                        <div class="saved-item">
+                            <div class="saved-item-info">
+                                <strong>${search.name}</strong>
+                                <p>${search.query}</p>
+                                <small>${search.timestamp} - ${search.result_count} results</small>
+                            </div>
+                            <div class="saved-item-actions">
+                                <button class="btn" onclick="loadSavedSearch('${search.id}')">Load</button>
+                                <button class="btn btn-secondary" onclick="deleteSavedSearch('${search.id}')">Delete</button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                document.getElementById('savedSearches').innerHTML = html;
+            } catch (error) {
+                showError('savedSearches', error.message);
+            }
+        }
+
+        async function saveSearch() {
+            const query = document.getElementById('searchInput').value;
+            if (!query.trim()) {
+                alert('Please enter a search query first');
+                return;
+            }
+
+            const name = prompt('Enter a name for this saved search:', query.substring(0, 50));
+            if (name === null) return;
+
+            try {
+                await fetch(`${API_BASE}/saved`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query, name })
+                });
+                alert('Search saved successfully!');
+            } catch (error) {
+                alert('Error saving search: ' + error.message);
+            }
+        }
+
+        async function loadSavedSearch(id) {
+            try {
+                const response = await fetch(`${API_BASE}/saved/${id}`);
+                const data = await response.json();
+
+                document.getElementById('searchInput').value = data.query;
+                displayResults(data.results);
+                showTab('search');
+            } catch (error) {
+                alert('Error loading saved search: ' + error.message);
+            }
+        }
+
+        async function deleteSavedSearch(id) {
+            if (!confirm('Delete this saved search?')) return;
+
+            try {
+                await fetch(`${API_BASE}/saved/${id}`, { method: 'DELETE' });
+                loadSavedSearches();
+            } catch (error) {
+                alert('Error deleting saved search: ' + error.message);
+            }
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+
+            event.target.classList.add('active');
+            document.getElementById(tabName + 'Tab').style.display = 'block';
+
+            if (tabName === 'stats') loadStats();
+            if (tabName === 'heatmap') loadHeatmap();
+            if (tabName === 'coverage') loadCoverage();
+            if (tabName === 'saved') loadSavedSearches();
+        }
+
+        function showLoading(containerId) {
+            document.getElementById(containerId).innerHTML = '<div class="loading">Loading</div>';
+        }
+
+        function showError(containerId, message) {
+            document.getElementById(containerId).innerHTML = `<div class="error">Error: ${message}</div>`;
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performSearch();
+        });
+    </script>
+</body>
+</html>
